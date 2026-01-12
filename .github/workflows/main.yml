@@ -1,0 +1,25 @@
+name: Build-NDK-Pemula
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil Kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Jalankan Compile
+        run: |
+          $ANDROID_SDK_ROOT/ndk-default/ndk-build \
+          APP_ABI=arm64-v8a \
+          APP_PLATFORM=android-24 \
+          JNI_LIBS_OUT=./output
+      - name: Upload Hasil SO
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-compile-saya
+          path: ./output/
